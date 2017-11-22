@@ -1,3 +1,10 @@
+Create token
+Create a crowdsale
+Get All tokens
+deploy crowdsale contract
+
+
+
 **Create Token**
 ----
   Create a token.
@@ -88,6 +95,7 @@
   * **Code:** 501 SERVER INTERNAL ERROR <br />
     **Content:** `{ error : "crowedsale creation failed" }`
 
+**Deploy a Crowdsale contract**
   ----
   Deploy a Crowdsale contract.
 
