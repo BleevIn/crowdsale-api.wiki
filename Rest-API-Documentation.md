@@ -1,4 +1,4 @@
-**Show User**
+**Create Token**
 ----
   Create a token in Parse database.
 * **URL**
