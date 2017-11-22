@@ -7,7 +7,7 @@
 
 
 
-**[Create Token]**(Create token)
+**Create Token**
 ----
   Create a token.
 
