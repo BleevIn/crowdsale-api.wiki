@@ -66,7 +66,7 @@
     **Content:** `{ error : "token xxx creation failed" }`
 
 
-**Deploy a Crowdsale contract**
+**Create a Crowdsale contract**
 ----
   Create a Crowdsale contract.
 
@@ -81,15 +81,15 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ contract deployed at: xxxx }`
+    **Content:** `{ crowdsale created }`
  
 * **Error Response:**
 
   * **Code:** 501 SERVER INTERNAL ERROR <br />
-    **Content:** `{ error : "token xxx creation failed" }`
+    **Content:** `{ error : "crowedsale creation failed" }`
 
   ----
-  Create a Crowdsale.
+  Deploy a Crowdsale contract.
 
 * **URL**
 
@@ -108,17 +108,6 @@
 
   * **Code:** 501 SERVER INTERNAL ERROR <br />
     **Content:** `{ error : "token xxx creation failed" }`
-
-* **Sample data:**
-
-  ```{
-        "tokenId" : "n8zfoomOof",
-        "startTime": "2011-11-16T16:48:00.000Z",
-        "endTime": "2011-11-26T14:48:00.000Z",
-        "baseRate": 100,
-        "wallet": "0x00552A8D44860f1b7fa514fC34606B49D60BDD25"
-     }
-  ```
 
 
  
