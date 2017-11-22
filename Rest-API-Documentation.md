@@ -43,8 +43,7 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ 
-  {
+    **Content:** `{{
         "name": "Facebook",
         "symbol": "FBK",
         "decimals": 18,
@@ -59,8 +58,7 @@
         "createdAt": "2017-11-16T00:48:50.308Z",
         "updatedAt": "2017-11-16T00:48:50.308Z",
         "objectId": "n8zfoomOof"
-    },
-    }`
+    }}`
  
 * **Error Response:**
 
