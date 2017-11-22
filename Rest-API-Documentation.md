@@ -1,15 +1,44 @@
-    /**
-    * Create a token. 
-    */
-    app.post("/token", async function (req, res) {
-        console.log(req.body);
+**Show User**
+----
+  Create a token in Parse database.
+* **URL**
 
-        let name = req.body.name;
-        let symbol = req.body.symbol;
+  /token
 
-        let newToken = await tokenService.saveToken(name, symbol);
-        res.send('new token ' + name + ' saved');
-    });
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+  None
+
+* **Data Params**
+
+  None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ token xxx created }`
+ 
+* **Error Response:**
+
+  * **Code:** 501 SERVER INTERNAL ERROR <br />
+    **Content:** `{ error : "token xxx creation failed" }`
+
+  OR
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ error : "You are unauthorized to make this request." }`
+
+* **Sample data:**
+
+  ```{
+       name: "FacetCoin",
+       symbol: "FCT"
+     }
+  ```
 
     /**
      * Get all tokens from Token table.
