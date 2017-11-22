@@ -1,7 +1,7 @@
-Create token
-Create a crowdsale
-Get All tokens
-deploy crowdsale contract
+* Create token
+* Create a crowdsale
+* Get All tokens
+* Deploy crowdsale contract
 
 
 
