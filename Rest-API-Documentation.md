@@ -1,6 +1,7 @@
 **Create Token**
 ----
   Create a token in Parse database.
+
 * **URL**
 
   /token
@@ -8,14 +9,6 @@
 * **Method:**
 
   `POST`
-  
-* **URL Params**
-
-   None
-
-* **Data Params**
-
-   None
 
 * **Success Response:**
 
@@ -26,11 +19,6 @@
 
   * **Code:** 501 SERVER INTERNAL ERROR <br />
     **Content:** `{ error : "token xxx creation failed" }`
-
-  OR
-
-  * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "You are unauthorized to make this request." }`
 
 * **Sample data:**
 
