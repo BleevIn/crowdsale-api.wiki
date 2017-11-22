@@ -1,6 +1,6 @@
 **Create Token**
 ----
-  Create a token in Parse database.
+  Create a token.
 
 * **URL**
 
@@ -28,6 +28,48 @@
      }
   ```
 
+**Get All Tokens**
+----
+  Get information of all tokens.
+
+* **URL**
+
+  /tokens
+
+* **Method:**
+
+  `GET`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ 
+  {
+        "name": "Facebook",
+        "symbol": "FBK",
+        "decimals": 18,
+        "createdAt": "2017-11-14T23:30:32.864Z",
+        "updatedAt": "2017-11-14T23:30:32.864Z",
+        "objectId": "lQtFKaqwYd"
+    },
+    {
+        "name": "FacetCoin",
+        "symbol": "FCT",
+        "decimals": 18,
+        "createdAt": "2017-11-16T00:48:50.308Z",
+        "updatedAt": "2017-11-16T00:48:50.308Z",
+        "objectId": "n8zfoomOof"
+    },
+    }`
+ 
+* **Error Response:**
+
+  * **Code:** 501 SERVER INTERNAL ERROR <br />
+    **Content:** `{ error : "token xxx creation failed" }`
+
+
+
+
     /**
      * Get all tokens from Token table.
      */
@@ -36,14 +78,6 @@
         res.send(tokens);
     });
 
-    /**
-     * Get detailed info for single token.
-     */
-    app.get("/token", async function (req, res) {
-        var tokenId = req.query.id;
-        let token = await tokenService.getTokenDetail(tokenId);
-        res.send(token);
-    });
 
     /**
      * Create a Crowdsale.
