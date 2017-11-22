@@ -66,48 +66,59 @@
     **Content:** `{ error : "token xxx creation failed" }`
 
 
+**Deploy a Crowdsale contract**
+----
+  Create a Crowdsale contract.
+
+* **URL**
+
+  /token
+
+* **Method:**
+
+  `POST`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ contract deployed at: xxxx }`
+ 
+* **Error Response:**
+
+  * **Code:** 501 SERVER INTERNAL ERROR <br />
+    **Content:** `{ error : "token xxx creation failed" }`
+
+  ----
+  Create a Crowdsale.
+
+* **URL**
+
+  /token
+
+* **Method:**
+
+  `POST`
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ token xxx created }`
+ 
+* **Error Response:**
+
+  * **Code:** 501 SERVER INTERNAL ERROR <br />
+    **Content:** `{ error : "token xxx creation failed" }`
+
+* **Sample data:**
+
+  ```{
+        "tokenId" : "n8zfoomOof",
+        "startTime": "2011-11-16T16:48:00.000Z",
+        "endTime": "2011-11-26T14:48:00.000Z",
+        "baseRate": 100,
+        "wallet": "0x00552A8D44860f1b7fa514fC34606B49D60BDD25"
+     }
+  ```
 
 
-    /**
-     * Get all tokens from Token table.
-     */
-    app.get("/tokens", async function (req, res) {
-        let tokens = await tokenService.getTokens();
-        res.send(tokens);
-    });
-
-
-    /**
-     * Create a Crowdsale.
-     */
-    app.post("/crowdsale", async function (req, res) {
-        let result = await crowdsaleService.newCrowdsale(req.body);
-        res.send(result);
-    });
-
-    /**
-     * Deploy a Crowdsale contract.
-     */
-    app.post("/deploy", async function (req, res) {
-        let tokenId = req.body.tokenId; 
-        await buildUtil.makeBuildDir(tokenId);
-        await buildUtil.prepContractDir(tokenId);
-        await buildUtil.buildCrowdsaleContract(tokenId);
-
-        let tokenObject = await tokenService.getTokenByTokenId(tokenId);
-        let tokenJSON = tokenObject.toJSON();
-
-        let crowdsaleObject = await crowdsaleService.getCrowdsaleByTokenId(tokenId);
-        let crowdsaleJSON = crowdsaleObject.toJSON();
-
-        await buildUtil.buildTokenContract(tokenId, tokenJSON.name, tokenJSON.symbol);
-
-        await buildUtil.prepMergeDir(tokenId);
-        await buildUtil.mergeCrowdsaleContract(tokenId);
-        await buildUtil.deployCrowdsaleContract(tokenId, crowdsaleJSON);
-
-        res.send('deployed');
-    });
-
-
-
+ 
